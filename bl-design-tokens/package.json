@@ -1,0 +1,10 @@
+{
+  "name": "@bl/design-tokens",
+  "version": "0.1.0",
+  "description": "Single source of truth for BatchLane color palettes, CSS variables, and Tailwind theme mapping. Shared across batchlane-global-platform, batchlane-india-platform, batchlane-uae-platform, BL-CATALOG-APP, and bl-app-template.",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "files": ["src", "tailwind-theme.css"],
+  "sideEffects": false
+}

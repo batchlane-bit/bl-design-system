@@ -1,0 +1,61 @@
+/**
+ * Tailwind v4 @theme — maps BatchLane CSS variables to utility classes.
+ * Color values live in @bl/design-tokens (src/colors.ts), injected at runtime
+ * via each app's ThemeVariables component.
+ *
+ * Import into each app's globals.css with:
+ *   @import "../../../packages/bl-design-tokens/tailwind-theme.css";
+ * (adjust the relative path to your repo's location on disk)
+ *
+ * Utilities: bg-app, bg-card, bg-elevated, text-primary, text-muted, border-border, etc.
+ */
+
+@theme inline {
+  --color-background: var(--bl-page);
+  --color-foreground: var(--bl-text-primary);
+  --color-app: var(--bl-page);
+  --color-page: var(--bl-page);
+  --color-card: var(--bl-card);
+  --color-card-elevated: var(--bl-card-elevated);
+  --color-elevated: var(--bl-card-elevated);
+  --color-border: var(--bl-border);
+  --color-primary: var(--bl-text-primary);
+  --color-secondary: var(--bl-text-secondary);
+  --color-muted: var(--bl-text-muted);
+  --color-accent: var(--bl-accent);
+  --color-accent-hover: var(--bl-accent-hover);
+  --color-brand: var(--bl-brand);
+  --color-brand-hover: var(--bl-brand-hover);
+  --color-success: var(--bl-success);
+  --color-warning: var(--bl-warning);
+  --color-danger: var(--bl-danger);
+  --color-sidebar: var(--bl-sidebar);
+  --color-sidebar-text: var(--bl-sidebar-text);
+  --color-sidebar-muted: var(--bl-sidebar-text-muted);
+  --color-footer: var(--bl-footer);
+  --color-footer-text: var(--bl-footer-text);
+  --color-footer-muted: var(--bl-footer-text-muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /**
+   * text-2xs — ecosystem-standard micro-label size (10px), replaces the
+   * repeated `text-[10px]` / `text-[11px]` arbitrary values found across
+   * badges, tags, and nav micro-copy in every platform repo.
+   */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.875rem;
+}
+
+/* Ecosystem-standard focus-visible ring for interactive elements. */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="link"]:focus-visible,
+[role="tab"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--bl-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--bl-focus-ring);
+  border-radius: 2px;
+}

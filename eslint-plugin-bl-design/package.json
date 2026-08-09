@@ -1,0 +1,12 @@
+{
+  "name": "eslint-plugin-bl-design",
+  "version": "0.1.0",
+  "description": "Custom ESLint rules enforcing the BL Ecosystem design standards — flags hardcoded hex colors and raw arbitrary Tailwind pixel/hex values that bypass @bl/design-tokens. See packages/README.md and CONTRIBUTING.md at the bl-ecosystem root.",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "files": ["src"],
+  "peerDependencies": {
+    "eslint": ">=9"
+  }
+}
