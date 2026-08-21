@@ -66,7 +66,7 @@ export const tailwind = {
 
 export const components = {
   page: `${tailwind.bgApp} ${tailwind.textPrimary} ${transition}`,
-  navbar: `sticky top-0 z-50 border-b ${tailwind.borderDefault} ${tailwind.bgCard}/95 backdrop-blur-[10px] supports-[backdrop-filter]:${tailwind.bgCard}/80 ${transition}`,
+  navbar: `sticky top-0 z-50 border-b ${tailwind.borderDefault} ${tailwind.bgCard}/95 backdrop-blur-md supports-[backdrop-filter]:${tailwind.bgCard}/80 ${transition}`,
   footer: `border-t border-border bg-[var(--bl-footer)] text-[var(--bl-footer-text)] ${transition}`,
   sidebar: `${tailwind.bgSidebar} ${tailwind.textSidebar} ${transition}`,
 
@@ -90,19 +90,23 @@ export const components = {
 
   input: `w-full rounded-xl border ${tailwind.borderDefault} ${tailwind.bgCard} px-3 py-2 text-sm ${tailwind.textPrimary} placeholder:${tailwind.textMuted} focus:border-accent focus:outline-none focus:ring-2 ${tailwind.ringFocus} ${transition} disabled:${tailwind.bgElevated} disabled:${tailwind.textSecondary}`,
 
-  headingPage: `text-2xl font-bold ${tailwind.textPrimary}`,
-  headingSection: `text-2xl font-bold ${tailwind.textPrimary} sm:text-3xl`,
+  /**
+   * headingPage must stay visually >= headingSection at every breakpoint —
+   * a page title rendering smaller than a section heading beneath it is a
+   * hierarchy bug. font-bold + the larger scale step keeps that true; if
+   * you touch either token, verify the ordering still holds sm/lg/xl.
+   */
+  headingPage: `text-2xl font-bold ${tailwind.textPrimary} sm:text-3xl`,
+  headingSection: `text-xl font-semibold ${tailwind.textPrimary} sm:text-2xl`,
   textLead: `mt-2 ${tailwind.textSecondary}`,
   linkAccent: `text-sm font-semibold ${tailwind.textAccent} hover:text-accent-hover hover:underline ${transition}`,
 
   /** Primary CTA — accent blue */
-  buttonPrimary:
-    "inline-flex items-center justify-center rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-white transition hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--bl-accent)] disabled:cursor-not-allowed disabled:opacity-50",
+  buttonPrimary: `inline-flex items-center justify-center rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-white ${transition} hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--bl-accent)] disabled:cursor-not-allowed disabled:opacity-50`,
   /** Business / checkout CTA — brand navy */
-  buttonBrand:
-    "inline-flex items-center justify-center rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-white transition hover:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--bl-accent)] disabled:cursor-not-allowed disabled:opacity-50",
+  buttonBrand: `inline-flex items-center justify-center rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-white ${transition} hover:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--bl-accent)] disabled:cursor-not-allowed disabled:opacity-50`,
   /** Secondary CTA — neutral outline */
-  buttonSecondary: `inline-flex items-center justify-center rounded-lg border ${tailwind.borderDefault} ${tailwind.bgCard} px-3 py-2 text-sm font-semibold ${tailwind.textPrimary} transition hover:bg-[var(--bl-card-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--bl-accent)]`,
+  buttonSecondary: `inline-flex items-center justify-center rounded-lg border ${tailwind.borderDefault} ${tailwind.bgCard} px-3 py-2 text-sm font-semibold ${tailwind.textPrimary} ${transition} hover:bg-[var(--bl-card-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--bl-accent)]`,
 
   /** Hero / marketing CTA that must stay light-on-dark band */
   preserveLightSurface: "preserve-light-surface",

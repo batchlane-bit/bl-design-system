@@ -1,15 +1,17 @@
 import noHardcodedHexColor from "./rules/no-hardcoded-hex-color.js";
 import noRawArbitraryTailwind from "./rules/no-raw-arbitrary-tailwind.js";
+import noHardcodedTailwindPaletteColor from "./rules/no-hardcoded-tailwind-palette-color.js";
 
 /** @type {import("eslint").ESLint.Plugin} */
 const plugin = {
   meta: {
     name: "eslint-plugin-bl-design",
-    version: "0.1.0",
+    version: "0.2.0",
   },
   rules: {
     "no-hardcoded-hex-color": noHardcodedHexColor,
     "no-raw-arbitrary-tailwind": noRawArbitraryTailwind,
+    "no-hardcoded-tailwind-palette-color": noHardcodedTailwindPaletteColor,
   },
 };
 
@@ -34,6 +36,7 @@ plugin.configs = {
       rules: {
         "bl-design/no-hardcoded-hex-color": "warn",
         "bl-design/no-raw-arbitrary-tailwind": "warn",
+        "bl-design/no-hardcoded-tailwind-palette-color": "warn",
       },
     },
   ],
@@ -43,6 +46,7 @@ plugin.configs = {
       rules: {
         "bl-design/no-hardcoded-hex-color": "error",
         "bl-design/no-raw-arbitrary-tailwind": "error",
+        "bl-design/no-hardcoded-tailwind-palette-color": "error",
       },
     },
   ],

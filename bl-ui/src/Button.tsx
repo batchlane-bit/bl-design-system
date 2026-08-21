@@ -1,5 +1,5 @@
 import * as React from "react";
-import { components as tokens } from "@bl/design-tokens";
+import { components as tokens, transition } from "@bl/design-tokens";
 
 export type ButtonVariant =
   | "primary"
@@ -16,10 +16,8 @@ export type ButtonSize = "sm" | "md" | "lg";
  * Introduced to replace the `!important`-override pattern components were
  * reaching for when they needed a light-on-dark button.
  */
-const BUTTON_INVERSE =
-  "inline-flex items-center justify-center rounded-lg bg-white px-3 py-2 text-sm font-semibold text-brand transition hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50";
-const BUTTON_INVERSE_OUTLINE =
-  "inline-flex items-center justify-center rounded-lg border border-white/30 bg-transparent px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50";
+const BUTTON_INVERSE = `inline-flex items-center justify-center rounded-lg bg-white px-3 py-2 text-sm font-semibold text-brand ${transition} hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50`;
+const BUTTON_INVERSE_OUTLINE = `inline-flex items-center justify-center rounded-lg border border-white/30 bg-transparent px-3 py-2 text-sm font-semibold text-white ${transition} hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50`;
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary: tokens.buttonPrimary,
