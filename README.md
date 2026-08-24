@@ -76,6 +76,22 @@ const colors = getThemeColors("dark");
 
 A 10px/0.625rem utility for micro-labels (badges, tag chips, nav micro-copy) — added because `text-[10px]` and `text-[11px]` were independently reinvented as arbitrary values in 250+ places across the ecosystem before this existed. If you need a one-off text size smaller than `text-xs` (12px), use `text-2xs`, not a new arbitrary value.
 
+### Token architecture: single-layer today, and when to add a second layer
+
+`@bl/design-tokens` is currently **single-layer**: every token in `colors.ts` (`page`, `accent`, `danger`, `border`, and so on — see `ThemeColorToken` above) is semantic. There's no exposed primitive scale underneath it — no `blue500`/`slate200`-style tokens that `accent`/`border` are themselves built from. Each semantic token is just a hardcoded hex per mode.
+
+This is legitimately fine for where the ecosystem is today: five apps sharing one palette, two modes (light/dark), no per-brand theming beyond that. Don't add a primitive layer preemptively — it's pure indirection until there's a second axis of variation to justify it.
+
+**The pattern this is worth watching for:** primitive-plus-semantic (a `blue500` primitive scale, with semantic tokens like `accent` aliasing to a specific primitive value per brand/mode) is where most multi-brand design systems end up, because it's what lets the *same* semantic token (`accent`) resolve to a *different* primitive (`blue600` vs `emerald600`) per brand without touching component code — components only ever reference the semantic layer, so they don't need to know a second brand exists.
+
+**When to actually do it:** if BL ends up needing distinct brand identities beyond BL-CATALOG-APP's current one-off palette exception (e.g. a white-label offering, or a second consumer-facing brand with its own color identity sitting on the same component library), that's the trigger — not "some day, for tidiness." At that point:
+
+1. Add a primitive scale (`blue50`...`blue900`, etc.) as a new export alongside the existing semantic tokens — additive, not a replacement.
+2. Repoint each semantic token (`accent`, `danger`, ...) to reference a primitive value per brand, instead of a hardcoded hex.
+3. Existing component code (`@bl/ui`, and every app consuming `tailwind.bgAccent`-style semantic classes) needs zero changes — it was already only ever touching the semantic layer, which is the entire point of doing it this way instead of retrofitting later under time pressure.
+
+If that trigger never arrives, the single layer stays exactly as it is — this section exists so the decision is made deliberately when the time comes, not rediscovered from scratch.
+
 ## @bl/ui
 
 Components, all built on the tokens above. The point is one implementation of "what does a button look like," not five hand-rolled `*Button` components per app with slightly different padding.
