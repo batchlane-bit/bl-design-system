@@ -9,7 +9,7 @@
   "sideEffects": false,
   "peerDependencies": {
     "react": ">=18",
-    "@bl/design-tokens": "*",
+    "@bl/design-tokens": "file:../bl-design-tokens",
     "lucide-react": "*"
   }
 }
